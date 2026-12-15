@@ -15,17 +15,15 @@ import org.openqa.selenium.support.ui.WebDriverWait;
  * =========================================================================
  */
 public class LoginPage {
-    private WebDriver driver;
-    private WebDriverWait wait;
+    private final WebDriverWait wait;
 
     // 1. Định nghĩa các Locator trên trang đăng nhập của web cá nhân
-    private By txtEmail = By.name("email");
-    private By txtPassword = By.name("password");
-    private By btnLogin = By.xpath("//button[@type='submit']");
-    private By lblErrorMessage = By.className("error-message");
+    private final By txtEmail = By.name("email");
+    private final By txtPassword = By.name("password");
+    private final By btnLogin = By.cssSelector("button[type='submit']");
+    private final By lblErrorMessage = By.className("error-message");
 
     public LoginPage(WebDriver driver) {
-        this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
